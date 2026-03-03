@@ -1,0 +1,52 @@
+# ─── Secrets ──────────────────────────────────────────────────
+.env
+
+# ─── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual envs ─────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Data / Cache (generated at runtime) ──────────────────────
+data/cache/
+data/chroma_db/
+runs/
+logs/
+
+# ─── Testing ──────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+# ─── IDE / OS ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Streamlit ────────────────────────────────────────────────
+.streamlit/
+
+# ─── Build / Packaging ────────────────────────────────────────
+*.whl
+*.tar.gz
+
+# ─── Misc project files ───────────────────────────────────────
+alpha.txt
+open_annas_archive.py

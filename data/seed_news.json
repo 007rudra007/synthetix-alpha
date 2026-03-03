@@ -1,0 +1,114 @@
+[
+  {
+    "title": "RBI Holds Repo Rate Steady at 6.5% Amid Easing Inflation",
+    "text": "The Reserve Bank of India maintained the repo rate at 6.5% for the eighth consecutive meeting, citing easing headline inflation which fell to 4.75% in May. Governor Das noted that while food inflation remains elevated, core inflation has moderated significantly. The central bank revised its GDP growth forecast upward to 7.2% for FY25, reflecting strong domestic demand and resilient manufacturing activity.",
+    "source": "RBI Policy Minutes",
+    "date": "2024-06-07",
+    "category": "monetary_policy"
+  },
+  {
+    "title": "US Federal Reserve Signals Two Rate Cuts in 2024",
+    "text": "The Federal Reserve held rates at 5.25-5.50% but updated its dot plot to signal two rate cuts before year-end. Chair Powell noted progress on inflation but emphasized the need for more confidence before easing. Treasury yields fell 15bps on the news, with the 10Y settling at 4.20%. Emerging market currencies including INR strengthened on improved global risk appetite.",
+    "source": "Federal Reserve",
+    "date": "2024-06-12",
+    "category": "global_rates"
+  },
+  {
+    "title": "India's Manufacturing PMI Hits 12-Month High of 58.8",
+    "text": "India's manufacturing sector expanded at its fastest pace in a year, with the S&P Global Manufacturing PMI rising to 58.8. New orders surged on strong domestic and export demand. Input costs moderated, allowing manufacturers to maintain margins. Employment sub-index rose to 54.2, indicating broad-based recovery across sectors.",
+    "source": "S&P Global",
+    "date": "2024-07-01",
+    "category": "macro_indicator"
+  },
+  {
+    "title": "Crude Oil Prices Surge Past $85 on OPEC+ Production Cuts",
+    "text": "Brent crude rallied to $87 per barrel after OPEC+ extended voluntary production cuts through Q3. Saudi Arabia maintained its additional 1 million bpd cut. Rising geopolitical tensions in the Middle East added a risk premium. For India, higher crude prices pose risks to the current account deficit and could reignite inflationary pressures, particularly in transportation and manufacturing sectors.",
+    "source": "Reuters",
+    "date": "2024-06-15",
+    "category": "commodities"
+  },
+  {
+    "title": "FII Inflows Into Indian Equities Turn Positive After 3-Month Outflow",
+    "text": "Foreign institutional investors turned net buyers of Indian equities, pouring in ₹12,500 crore in June after three months of sustained selling. The reversal was driven by attractive valuations in large-cap financials and IT, combined with improving global risk sentiment. Domestic institutional investors continued their buying streak with ₹18,200 crore of net purchases.",
+    "source": "SEBI Data",
+    "date": "2024-06-28",
+    "category": "market_flows"
+  },
+  {
+    "title": "Reliance Industries Posts Record Q1 Revenue on Jio and Retail Growth",
+    "text": "Reliance Industries reported record quarterly revenue of ₹2.35 lakh crore, driven by strong performance in Jio Platforms (+18% YoY) and Reliance Retail (+25% YoY). Net profit rose 12% to ₹18,951 crore. The O2C segment showed recovery with improved GRMs. Management guided for aggressive capex in new energy and digital services, targeting 100 GW renewable capacity by 2030.",
+    "source": "BSE Filings",
+    "date": "2024-07-15",
+    "category": "corporate_earnings"
+  },
+  {
+    "title": "India GDP Growth Accelerates to 8.2% in FY24",
+    "text": "India's economy grew 8.2% in FY24, the fastest among major economies, RevUp from 7.0% in FY23. The growth was led by manufacturing (+9.9%) and construction (+9.9%), while agriculture slowed to 1.4% due to erratic monsoon. Private consumption grew 4.0% while government capex surged 28.2%. The strong print supports the case for continued equity market outperformance.",
+    "source": "Ministry of Statistics",
+    "date": "2024-05-31",
+    "category": "gdp"
+  },
+  {
+    "title": "Indian Rupee Weakens to 83.5 as Dollar Index Strengthens",
+    "text": "The Indian rupee depreciated to 83.50 against the US dollar, its weakest level in three months, as the dollar index rose above 105 on strong US employment data. RBI intervened to prevent sharp depreciation, selling an estimated $2.5 billion from reserves. Forex reserves stood at $653 billion. Analysts expect range-bound movement between 83-84 with RBI support. The weaker rupee benefits IT exporters but pressures oil import bills.",
+    "source": "Bloomberg",
+    "date": "2024-07-05",
+    "category": "currency"
+  },
+  {
+    "title": "NIFTY 50 Hits All-Time High of 24,000 on Broad-Based Rally",
+    "text": "The NIFTY 50 index crossed the 24,000 mark for the first time, driven by banking, IT, and auto stocks. The rally was fueled by strong Q1 earnings expectations, FII inflows, and optimism around India's structural growth story. Market breadth remained strong with 35 of 50 index constituents in positive territory. Volatility index India VIX fell to 12.5, indicating low fear sentiment.",
+    "source": "NSE",
+    "date": "2024-07-10",
+    "category": "equity_market"
+  },
+  {
+    "title": "Banking Sector NPAs Fall to Decade Low of 2.8%",
+    "text": "Indian banking sector gross NPAs declined to 2.8%, the lowest in over a decade, according to RBI's Financial Stability Report. Net NPAs fell to 0.6%. Provision coverage ratio improved to 76.3%. Credit growth remained robust at 16.1% YoY, led by retail (+18%) and MSME (+22%) segments. The RBI noted that stress tests indicate banks can withstand severe macroeconomic shocks.",
+    "source": "RBI Financial Stability Report",
+    "date": "2024-06-27",
+    "category": "banking"
+  },
+  {
+    "title": "India's Current Account Deficit Narrows to 0.7% of GDP",
+    "text": "India's current account deficit narrowed significantly to 0.7% of GDP in Q4 FY24, down from 2.0% a year ago. Service exports, particularly IT and GCCs, grew 16% YoY providing a strong cushion. Merchandise trade deficit moderated to $18 billion on lower commodity prices. Capital account surplus remained healthy with strong FDI flows into electronics manufacturing and renewable energy sectors.",
+    "source": "RBI Bulletin",
+    "date": "2024-06-30",
+    "category": "external_sector"
+  },
+  {
+    "title": "China's Economic Slowdown Deepens, Factory Activity Contracts",
+    "text": "China's manufacturing PMI fell to 49.0, contracting for the third straight month amid weak domestic demand and property sector woes. Industrial profits declined 3.5% YoY. The PBoC cut the 1-year MLF rate by 20bps to stimulate growth. For India, China's slowdown presents both risks (weaker commodity demand) and opportunities (supply chain diversification benefiting India's manufacturing sector).",
+    "source": "NBS China",
+    "date": "2024-07-15",
+    "category": "global_macro"
+  },
+  {
+    "title": "TCS and Infosys Report Improved Deal Wins in Q1",
+    "text": "India's top IT companies reported improving deal pipelines. TCS won deals worth $8.3 billion in Q1, while Infosys secured $4.1 billion in large deals. Both companies noted stabilization in BFSI spending and growing demand for AI/GenAI services. Attrition rates fell to multi-year lows. However, management cautioned that discretionary spending recovery remains gradual, with full normalization expected in H2 FY25.",
+    "source": "Company Earnings Calls",
+    "date": "2024-07-12",
+    "category": "corporate_earnings"
+  },
+  {
+    "title": "Government Capex Spending Surges 35% in Infrastructure Push",
+    "text": "Central government capital expenditure rose 35% YoY to ₹2.1 lakh crore in Q1 FY25, accelerating infrastructure development. Highway construction hit a record 37 km/day. Railway capex allocation increased to ₹2.65 lakh crore for FY25. The push benefits cement, steel, capital goods, and construction companies. PM Gati Shakti integration has improved project execution efficiency by 22%.",
+    "source": "Ministry of Finance",
+    "date": "2024-07-08",
+    "category": "fiscal_policy"
+  },
+  {
+    "title": "Monsoon Rainfall 6% Above Normal, Supports Kharif Sowing",
+    "text": "India's southwest monsoon rainfall stood 6% above the long-period average as of mid-July, supporting robust kharif crop sowing. Rice and pulses sowing areas increased 8% and 12% respectively. Reservoir levels across the country were at 85% capacity. The favorable monsoon is expected to ease food inflation by Q3 and support rural demand recovery, benefiting FMCG and two-wheeler sectors.",
+    "source": "IMD",
+    "date": "2024-07-14",
+    "category": "agriculture"
+  },
+  {
+    "title": "Japan Ends Negative Interest Rate Era, BOJ Hikes to 0.1%",
+    "text": "The Bank of Japan raised its policy rate from -0.1% to 0.1%, ending eight years of negative rates. The move triggered a 2% yen appreciation and sparked volatility in carry trades. Japanese institutional investors may repatriate some foreign bond holdings. Impact on India: potential FII outflows as yen carry trade unwinds, but effect expected to be limited given India's strong growth differential.",
+    "source": "Bank of Japan",
+    "date": "2024-07-03",
+    "category": "global_rates"
+  }
+]
