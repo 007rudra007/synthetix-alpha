@@ -108,13 +108,71 @@ def main():
                 print(f"{'─' * 40}")
                 print(node_output["quant_analysis"])
 
-            if node_output.get("trade_thesis"):
-                print(f"\n{'═' * 60}")
-                print("  \U0001f3af TRADE THESIS")
-                print(f"{'═' * 60}")
-                print(node_output["trade_thesis"])
+            if node_output.get("report"):
+                report = node_output["report"]
+                ex = report.get("executive_summary", {})
+                quant_a = report.get("quantitative_analysis", {})
+                pillars = report.get("investment_pillars", {})
+                risk = report.get("risk_matrix", {})
+                mc = quant_a.get("monte_carlo_simulation", {})
+                vol = quant_a.get("volatility", {})
+                msent = quant_a.get("macro_sentiment", {})
+                meta = report.get("report_metadata", {})
+
+                action = ex.get("action", "HOLD")
+                confidence = ex.get("confidence_score", 0.0)
+                bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
+
+                print(f"\n{'=' * 60}")
+                print(f"  \U0001f3af  SYNTHETIX ALPHA REPORT")
+                print(f"{'=' * 60}")
+                print(f"  Analysis ID : {meta.get('analysis_id','N/A')}")
+                print(f"  Ticker      : {meta.get('ticker','N/A')}")
+                print(f"  Model       : {meta.get('model_version','N/A')}")
+                print(f"{'=' * 60}")
+
+                print(f"\n\U0001f4cb EXECUTIVE SUMMARY")
+                print(f"  Action          : {action}")
+                print(f"  Confidence      : [{bar}] {confidence:.0%}")
+                print(f"  Position Sizing : {ex.get('position_sizing','N/A')}")
+                print(f"  Thesis          : {ex.get('thesis_statement','')}")
+
+                print(f"\n\U0001f4c8 QUANTITATIVE SNAPSHOT")
+                print(f"  Macro Sentiment : {msent.get('outlook','N/A')} ({msent.get('score',0)}/10)")
+                print(f"  GARCH Ann. Vol  : {vol.get('garch_annualised_pct',0):.2f}%")
+                print(f"  95% VaR         : {mc.get('var_95_pct',0):.2f}%")
+                print(f"  99% VaR         : {mc.get('var_99_pct',0):.2f}%")
+                print(f"  Z-Score         : {vol.get('z_score',0):.3f}")
+                print(f"  Risk Level      : {mc.get('risk_probability','N/A')}")
+                print(f"  MC Paths        : {mc.get('paths',0):,} @ {mc.get('horizon_days',0)}d")
+
+                if pillars.get("bull_case"):
+                    print(f"\n\U0001f7e2 BULL CASE")
+                    for b in pillars["bull_case"]:
+                        print(f"  + {b.get('factor','')}: {b.get('description','')}")
+
+                if pillars.get("bear_case"):
+                    print(f"\n\U0001f534 BEAR CASE")
+                    for b in pillars["bear_case"]:
+                        print(f"  - {b.get('risk_type','')}: {b.get('impact','')}")
+
+                if risk.get("key_risks"):
+                    print(f"\n\u26a0 KEY RISKS")
+                    for r in risk["key_risks"]:
+                        print(f"  \u2022 {r}")
+
+                print(f"\n  Mitigation: {risk.get('mitigation_notes','')}")
+                print(f"{'=' * 60}")
+
+            elif node_output.get("trade_thesis"):
+                # Legacy fallback display
+                thesis = node_output["trade_thesis"]
                 confidence = node_output.get("confidence", 0.0)
                 bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
+                print(f"\n{'=' * 60}")
+                print("  \U0001f3af TRADE THESIS")
+                print(f"{'=' * 60}")
+                print(thesis)
                 print(f"\n  Confidence: [{bar}] {confidence:.0%}")
 
             print()
