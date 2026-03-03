@@ -120,7 +120,7 @@ def main():
                 meta = report.get("report_metadata", {})
 
                 action = ex.get("action", "HOLD")
-                confidence = ex.get("confidence_score", 0.0)
+                confidence = max(0.0, min(1.0, float(ex.get("confidence_score") or 0.0)))
                 bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
 
                 print(f"\n{'=' * 60}")
@@ -168,6 +168,7 @@ def main():
                 # Legacy fallback display
                 thesis = node_output["trade_thesis"]
                 confidence = node_output.get("confidence", 0.0)
+                confidence = max(0.0, min(1.0, float(confidence if confidence is not None else 0.0)))
                 bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
                 print(f"\n{'=' * 60}")
                 print("  \U0001f3af TRADE THESIS")

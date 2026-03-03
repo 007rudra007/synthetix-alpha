@@ -42,12 +42,16 @@ def _invoke_with_retry(llm, prompt: str) -> str:
 
 def _extract_json_block(text: str) -> dict | None:
     """Extract the first JSON object found in the LLM response."""
-    # Try fenced code block first
-    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    # Try fenced code block first (greedy so nested braces are kept)
+    fenced = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.DOTALL)
     if fenced:
         raw = fenced.group(1)
+        # Normalise: find outermost { … } to strip any surrounding whitespace noise
+        start = raw.find("{")
+        end = raw.rfind("}") + 1
+        raw = raw[start:end] if start != -1 and end > start else raw
     else:
-        # Find first { … } span
+        # Find first { … } span in bare response
         start = text.find("{")
         end = text.rfind("}") + 1
         raw = text[start:end] if start != -1 and end > start else ""
@@ -180,7 +184,7 @@ Be decisive. Use specific numbers from the analyses. Output ONLY the JSON object
             "action": "HOLD",
             "confidence_score": 0.0,
             "position_sizing": "CONSERVATIVE",
-            "thesis_statement": f"Analysis unavailable — LLM error: {exc}",
+            "thesis_statement": "Analysis currently unavailable. Please retry once the LLM service is reachable.",
             "macro_score": 5.0,
             "macro_outlook": "NEUTRAL",
             "bull_case": [],
