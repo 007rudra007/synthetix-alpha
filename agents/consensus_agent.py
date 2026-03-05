@@ -92,7 +92,7 @@ def _extract_quant_fields(state: AgentState) -> dict:
             S0 = cp[-1]
             mu_a = float(np.mean(lr)) * 252
             sig_a = float(np.std(lr)) * np.sqrt(252)
-            mc = compute_var(S0, mu_a, sig_a, settings.mc_horizon_days, settings.mc_paths)
+            mc = compute_var(S0, mu_a, sig_a, settings.mc_horizon_days, settings.mc_paths, seed=settings.mc_seed)
             fields["var_95_pct"] = round(mc.var_95 / S0 * 100, 2)
             fields["var_99_pct"] = round(mc.var_99 / S0 * 100, 2)
 

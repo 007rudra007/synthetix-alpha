@@ -2,32 +2,57 @@
 Reusable Streamlit components for the Synthetix Alpha dashboard.
 """
 
-import numpy as np
-import plotly.graph_objects as go
+import sys
+import os
 import streamlit as st
+import plotly.graph_objects as go
+import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from config import settings
 
 # ═══════════════════════════════════════════════════════════════
-# Color Palette
+# Color Palette  (TERMINAL_DARK theme — production spec v2.4.0)
 # ═══════════════════════════════════════════════════════════════
 COLORS = {
-    "bg_dark": "#0A0E17",
-    "bg_card": "#111827",
-    "bg_card_hover": "#1A2332",
-    "teal": "#2BB0A6",
-    "teal_light": "#36CFC9",
-    "teal_glow": "rgba(43, 176, 166, 0.15)",
-    "amber": "#D9A441",
-    "amber_muted": "#B8860B",
-    "red": "#EF4444",
-    "red_muted": "#DC2626",
-    "green": "#10B981",
-    "green_muted": "#059669",
-    "text_primary": "#F1F5F9",
+    "background": "#0B0E14",
+    "card_surface": "#151921",
+    "border": "#2A2F3A",
+    "text_primary": "#F8FAFC",
     "text_secondary": "#94A3B8",
+    "sentiment_positive": "#00C805",
+    "sentiment_negative": "#FF3B30",
+    "ai_accent": "#D4AF37",
+    # Legacy mappings
+    "bg_dark": "#0B0E14",
+    "bg_card": "#151921",
+    "bg_card_hover": "#1A222D",
+    "teal": "#D4AF37",
+    "teal_light": "#D4AF37",
+    "teal_glow": "rgba(212, 175, 55, 0.15)",
+    "amber": "#D4AF37",
+    "amber_muted": "#D4AF37",
+    "red": "#FF3B30",
+    "red_muted": "#FF3B30",
+    "green": "#00C805",
+    "green_muted": "#00C805",
+    "neutral": settings.ui_neutral_color,
     "text_muted": "#64748B",
-    "border": "#1E293B",
+    "border_radius": "2px",
 }
+
+
+
+def parse_hex_to_rgba(hex_color: str, alpha: float = 1.0) -> str:
+    """Parse a hex color string into an rgba string, supporting #RRGGBB and #RGB."""
+    h = str(hex_color).lstrip('#')
+    if len(h) == 3:
+        h = ''.join(c + c for c in h)
+    try:
+        r, g, b = (int(h[i:i+2], 16) for i in (0, 2, 4))
+    except (ValueError, IndexError):
+        r, g, b = (128, 128, 128)  # Fallback for unrecognized formats
+    return f"rgba({r}, {g}, {b}, {alpha})"
 
 
 def inject_custom_css():
@@ -116,15 +141,16 @@ def inject_custom_css():
 
         /* ── Expanders ── */
         .streamlit-expanderHeader {{
-            background: {COLORS['bg_card']} !important;
-            border-radius: 10px !important;
+            background: {COLORS['card_surface']} !important;
+            border-radius: {COLORS['border_radius']} !important;
             border: 1px solid {COLORS['border']} !important;
             color: {COLORS['text_primary']} !important;
+            padding: 8px !important;
         }}
 
         /* ── Metrics ── */
         [data-testid="stMetricValue"] {{
-            color: {COLORS['teal_light']} !important;
+            color: {COLORS['ai_accent']} !important;
             font-family: 'JetBrains Mono', monospace !important;
         }}
 
@@ -135,14 +161,12 @@ def inject_custom_css():
         /* ── Header ── */
         .main-header {{
             text-align: center;
-            padding: 20px 0 30px 0;
+            padding: 10px 0 20px 0;
         }}
 
         .main-header h1 {{
-            background: linear-gradient(135deg, {COLORS['teal_light']} 0%, {COLORS['amber']} 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 2.5em;
+            color: {COLORS['ai_accent']};
+            font-size: 2.2em;
             font-weight: 700;
             letter-spacing: -0.02em;
             margin-bottom: 4px;
@@ -151,16 +175,16 @@ def inject_custom_css():
         .main-header p {{
             color: {COLORS['text_secondary']};
             font-size: 1.05em;
-            font-weight: 300;
+            font-weight: 400;
         }}
 
         /* ── Agent Trace Card ── */
         .agent-trace {{
-            background: rgba(17, 24, 39, 0.5);
-            border-left: 3px solid {COLORS['teal']};
-            padding: 16px 20px;
+            background: {COLORS['card_surface']};
+            border-left: 3px solid {COLORS['ai_accent']};
+            padding: 12px 16px;
             margin: 8px 0;
-            border-radius: 0 12px 12px 0;
+            border-radius: 0 {COLORS['border_radius']} {COLORS['border_radius']} 0;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85em;
             color: {COLORS['text_secondary']};
@@ -169,37 +193,25 @@ def inject_custom_css():
 
         /* ── Confidence Bar ── */
         .confidence-bar {{
-            background: {COLORS['bg_card']};
-            border-radius: 12px;
+            background: {COLORS['card_surface']};
+            border-radius: {COLORS['border_radius']};
             padding: 3px;
             margin: 8px 0;
         }}
 
-        .confidence-fill {{
-            height: 24px;
-            border-radius: 10px;
-            transition: width 1s ease-in-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            font-size: 0.85em;
-            color: #0E1F1F;
+        /* ── Data Tables ── */
+        [data-testid="stDataFrame"] table {{
+            border-collapse: collapse;
         }}
-
-        /* ── Status Dot ── */
-        .status-dot {{
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 8px;
-            animation: pulse 2s infinite;
+        [data-testid="stDataFrame"] th {{
+            background-color: #1C212B !important;
+            color: {COLORS['text_primary']} !important;
         }}
-
-        @keyframes pulse {{
-            0%, 100% {{ opacity: 1; }}
-            50% {{ opacity: 0.4; }}
+        [data-testid="stDataFrame"] td, [data-testid="stDataFrame"] th {{
+            padding: 4px 8px !important;
+            height: 28px !important;
+            border: 1px solid {COLORS['border']} !important;
+            font-family: 'JetBrains Mono', monospace !important;
         }}
 
         /* ── Scrollbar ── */
@@ -207,14 +219,14 @@ def inject_custom_css():
             width: 6px;
         }}
         ::-webkit-scrollbar-track {{
-            background: {COLORS['bg_dark']};
+            background: {COLORS['background']};
         }}
         ::-webkit-scrollbar-thumb {{
             background: {COLORS['border']};
             border-radius: 3px;
         }}
         ::-webkit-scrollbar-thumb:hover {{
-            background: {COLORS['teal']};
+            background: {COLORS['ai_accent']};
         }}
 
         /* ── Hide default streamlit elements ── */
@@ -232,7 +244,7 @@ def render_header():
     st.markdown(
         """
         <div class="main-header">
-            <h1>🧠 Synthetix Alpha</h1>
+            <h1>Synthetix Alpha</h1>
             <p>Autonomous Multi-Agent Investment Committee</p>
         </div>
         """,
@@ -240,12 +252,13 @@ def render_header():
     )
 
 
-def render_agent_trace(agent_name: str, content: str, icon: str = "🔵"):
+def render_agent_trace(agent_name: str, content: str, icon: str = ""):
     """Render an agent trace box."""
+    header_content = f"{icon} {agent_name}" if icon else agent_name
     st.markdown(
         f"""
         <div class="glass-card">
-            <h3>{icon} {agent_name}</h3>
+            <h3>{header_content}</h3>
             <div class="agent-trace">{content}</div>
         </div>
         """,
@@ -256,13 +269,13 @@ def render_agent_trace(agent_name: str, content: str, icon: str = "🔵"):
 def render_confidence_gauge(confidence: float):
     """Render a Plotly gauge for the confidence score."""
     if confidence >= 0.7:
-        bar_color = COLORS["green"]
+        bar_color = COLORS["sentiment_positive"]
         label = "HIGH"
     elif confidence >= 0.4:
-        bar_color = COLORS["amber"]
+        bar_color = COLORS["ai_accent"]
         label = "MODERATE"
     else:
-        bar_color = COLORS["red"]
+        bar_color = COLORS["sentiment_negative"]
         label = "LOW"
 
     fig = go.Figure(
@@ -272,23 +285,25 @@ def render_confidence_gauge(confidence: float):
             number={"suffix": "%", "font": {"size": 40, "color": COLORS["text_primary"]}},
             title={"text": f"Confidence: {label}", "font": {"size": 16, "color": COLORS["text_secondary"]}},
             gauge={
+                "shape": "angular",
                 "axis": {
                     "range": [0, 100],
                     "tickwidth": 1,
                     "tickcolor": COLORS["border"],
                     "dtick": 25,
+                    "showticklabels": True,
                 },
-                "bar": {"color": bar_color, "thickness": 0.7},
-                "bgcolor": COLORS["bg_card"],
+                "bar": {"color": bar_color, "thickness": 0.3},
+                "bgcolor": COLORS["card_surface"],
                 "borderwidth": 0,
                 "steps": [
-                    {"range": [0, 40], "color": "rgba(239, 68, 68, 0.15)"},
-                    {"range": [40, 70], "color": "rgba(217, 164, 65, 0.15)"},
-                    {"range": [70, 100], "color": "rgba(16, 185, 129, 0.15)"},
+                    {"range": [0, 40], "color": parse_hex_to_rgba(COLORS['sentiment_negative'], 0.15)},
+                    {"range": [40, 70], "color": parse_hex_to_rgba(COLORS['ai_accent'], 0.15)},
+                    {"range": [70, 100], "color": parse_hex_to_rgba(COLORS['sentiment_positive'], 0.15)},
                 ],
                 "threshold": {
-                    "line": {"color": COLORS["teal_light"], "width": 3},
-                    "thickness": 0.85,
+                    "line": {"color": COLORS["text_primary"], "width": 3},
+                    "thickness": 0.4,
                     "value": confidence * 100,
                 },
             },
@@ -314,9 +329,9 @@ def render_price_chart(dates, close_prices, ticker):
             y=close_prices,
             mode="lines",
             name="Close Price",
-            line=dict(color=COLORS["teal"], width=2),
+            line=dict(color=COLORS["ai_accent"], width=2),
             fill="tozeroy",
-            fillcolor="rgba(43, 176, 166, 0.08)",
+            fillcolor=parse_hex_to_rgba(COLORS["ai_accent"], 0.08),
             hovertemplate="₹%{y:.2f}<extra></extra>",
         )
     )
@@ -360,9 +375,9 @@ def render_volatility_chart(dates, cond_vol, ticker):
             y=[v * 100 for v in cond_vol],
             mode="lines",
             name="Conditional Vol (%)",
-            line=dict(color=COLORS["amber"], width=2),
+            line=dict(color=COLORS["ai_accent"], width=2),
             fill="tozeroy",
-            fillcolor="rgba(217, 164, 65, 0.08)",
+            fillcolor=parse_hex_to_rgba(COLORS["ai_accent"], 0.08),
             hovertemplate="%{y:.2f}%<extra></extra>",
         )
     )
@@ -404,7 +419,7 @@ def render_monte_carlo_chart(mc_paths, S0, var_95, ticker, n_display=200):
             go.Scatter(
                 y=mc_paths[i],
                 mode="lines",
-                line=dict(color="rgba(43, 176, 166, 0.06)", width=0.5),
+                line=dict(color=parse_hex_to_rgba(COLORS["ai_accent"], 0.06), width=0.5),
                 showlegend=False,
                 hoverinfo="skip",
             )
@@ -484,14 +499,11 @@ def render_thesis_card(thesis: str, action: str = "HOLD"):
     """Render the trade thesis in a styled card."""
     action_upper = action.upper()
     if "BUY" in action_upper:
-        action_color = COLORS["green"]
-        action_icon = "🟢"
+        action_color = COLORS["sentiment_positive"]
     elif "SELL" in action_upper:
-        action_color = COLORS["red"]
-        action_icon = "🔴"
+        action_color = COLORS["sentiment_negative"]
     else:
-        action_color = COLORS["amber"]
-        action_icon = "🟡"
+        action_color = COLORS["ai_accent"]
 
     # Format thesis text (replace markdown bold with HTML)
     formatted = thesis.replace("**", "<strong>", 1)
@@ -505,7 +517,6 @@ def render_thesis_card(thesis: str, action: str = "HOLD"):
         f"""
         <div class="glass-card" style="border-left: 4px solid {action_color};">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                <span style="font-size: 2em;">{action_icon}</span>
                 <span style="font-size: 1.4em; font-weight: 700; color: {action_color};">{action_upper}</span>
             </div>
             <div style="color: {COLORS['text_secondary']}; line-height: 1.7; font-size: 0.92em;">

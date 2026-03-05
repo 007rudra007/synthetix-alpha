@@ -1,6 +1,7 @@
 """
 Centralised configuration for Synthetix Alpha.
 All settings are read from environment variables (via .env).
+Version: 2.4.0-stable
 """
 
 import os
@@ -39,15 +40,63 @@ class Settings:
         )
     )
 
-    # ── Data ─────────────────────────────────────
+    # ── Data / Market ────────────────────────────
     default_period: str = field(
         default_factory=lambda: os.getenv("DEFAULT_PERIOD", "1y")
     )
+    default_symbols: list[str] = field(
+        default_factory=lambda: [] if not (val := os.getenv("DEFAULT_SYMBOLS", "RELIANCE.NS,HDFCBANK.NS,TCS.NS")) or not val.strip() else [s.strip() for s in val.split(",") if s.strip()]
+    )
+
+    # ── Monte Carlo ──────────────────────────────
     mc_paths: int = field(
-        default_factory=lambda: int(os.getenv("MC_PATHS", "10000"))
+        default_factory=lambda: int(os.getenv("MC_PATHS", "50000"))
     )
     mc_horizon_days: int = field(
         default_factory=lambda: int(os.getenv("MC_HORIZON_DAYS", "10"))
+    )
+    mc_confidence_level: float = field(
+        default_factory=lambda: float(os.getenv("MC_CONFIDENCE_LEVEL", "0.95"))
+    )
+    mc_seed: int = field(
+        default_factory=lambda: int(os.getenv("MC_SEED", "42"))
+    )
+
+    # ── Risk Management ──────────────────────────
+    max_position_size_pct: float = field(
+        default_factory=lambda: float(os.getenv("MAX_POSITION_SIZE_PCT", "10.0"))
+    )
+    global_stop_loss_pct: float = field(
+        default_factory=lambda: float(os.getenv("GLOBAL_STOP_LOSS_PCT", "2.5"))
+    )
+    leverage_ceiling: float = field(
+        default_factory=lambda: float(os.getenv("LEVERAGE_CEILING", "1.0"))
+    )
+    volatility_halt_enabled: bool = field(
+        default_factory=lambda: os.getenv("VOLATILITY_HALT_ENABLED", "true").lower() == "true"
+    )
+    sentiment_score_min: float = field(
+        default_factory=lambda: float(os.getenv("SENTIMENT_SCORE_MIN", "2.0"))
+    )
+    sentiment_score_max: float = field(
+        default_factory=lambda: float(os.getenv("SENTIMENT_SCORE_MAX", "9.0"))
+    )
+
+    # ── UI Preferences ───────────────────────────
+    ui_currency: str = field(
+        default_factory=lambda: os.getenv("UI_CURRENCY", "INR")
+    )
+    ui_timezone: str = field(
+        default_factory=lambda: os.getenv("UI_TIMEZONE", "Asia/Kolkata")
+    )
+    ui_bullish_color: str = field(
+        default_factory=lambda: os.getenv("UI_BULLISH_COLOR", "#00FF41")
+    )
+    ui_bearish_color: str = field(
+        default_factory=lambda: os.getenv("UI_BEARISH_COLOR", "#FF3131")
+    )
+    ui_neutral_color: str = field(
+        default_factory=lambda: os.getenv("UI_NEUTRAL_COLOR", "#808080")
     )
 
     # ── Paths ─────────────────────────────────────
@@ -60,6 +109,12 @@ class Settings:
     # ── Logging ───────────────────────────────────
     log_level: str = field(
         default_factory=lambda: os.getenv("LOG_LEVEL", "INFO")
+    )
+
+    # ── Version / System ─────────────────────────
+    version: str = "2.4.0-stable"
+    system_id: str = field(
+        default_factory=lambda: os.getenv("SYSTEM_ID", "SYNTH-ALPHA-01")
     )
 
 

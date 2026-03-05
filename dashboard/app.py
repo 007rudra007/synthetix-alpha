@@ -43,7 +43,6 @@ log = get_logger("synthetix.dashboard")
 # ═══════════════════════════════════════════════════════════════
 st.set_page_config(
     page_title="Synthetix Alpha",
-    page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -54,25 +53,25 @@ inject_custom_css()
 # Sidebar
 # ═══════════════════════════════════════════════════════════════
 with st.sidebar:
-    st.markdown("### ⚙️ Configuration")
+    st.markdown("### Configuration")
     st.markdown("---")
 
     ticker_input = st.text_input(
-        "📈 Ticker Symbol",
+        "Ticker Symbol",
         value="RELIANCE.NS",
         help="Yahoo Finance ticker — e.g. RELIANCE.NS, TCS.NS, INFY.NS",
         key="ticker_input",
     )
 
     period = st.selectbox(
-        "📅 Data Period",
+        "Data Period",
         options=["1mo", "3mo", "6mo", "1y", "2y"],
         index=3,
         key="period_select",
     )
 
     st.markdown("---")
-    st.markdown("### 🤖 Model")
+    st.markdown("### Model")
     model_name = st.text_input(
         "Ollama Model",
         value=settings.ollama_model,
@@ -80,16 +79,16 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.markdown("### 📊 Monte Carlo")
+    st.markdown("### Monte Carlo")
     mc_paths = st.slider("Simulation Paths", 1_000, 50_000, settings.mc_paths, step=1_000)
     mc_horizon = st.slider("Horizon (days)", 5, 30, settings.mc_horizon_days)
 
     st.markdown("---")
-    run_btn = st.button("🚀 Run Analysis", use_container_width=True, key="run_btn")
+    run_btn = st.button("Run Analysis", use_container_width=True, key="run_btn")
 
     st.markdown("---")
     st.markdown(
-        f"""<div style="text-align:center;color:{COLORS['text_muted']};font-size:0.8em;">
+        f"""<div style="text-align:center;color:{COLORS['text_secondary']};font-size:0.8em;">
         Synthetix Alpha v1.0<br>LangGraph + Ollama ({model_name})
         </div>""",
         unsafe_allow_html=True,
@@ -100,14 +99,15 @@ with st.sidebar:
 # Tab layout
 # ═══════════════════════════════════════════════════════════════
 render_header()
-tab_analysis, tab_history = st.tabs(["🔬 Analysis", "📜 History"])
+tab_analysis, tab_history = st.tabs(["Analysis", "History"])
 
 
 # ─── Helper: render error card ──────────────────────────────────
 def _error_card(title: str, detail: str):
+    _err_color = COLORS['sentiment_negative']
     st.markdown(
-        f"""<div class="glass-card" style="border-left:4px solid {COLORS['red']};">
-        <h3 style="color:{COLORS['red']}!important;">❌ {title}</h3>
+        f"""<div class="glass-card" style="border-left:4px solid {_err_color};">
+        <h3 style="color:{_err_color}!important;">{title}</h3>
         <p style="color:{COLORS['text_secondary']};font-family:'JetBrains Mono',monospace;
                   font-size:0.85em;line-height:1.6;">{detail}</p>
         </div>""",
@@ -127,7 +127,7 @@ def _download_buttons(result_state: dict, ticker: str):
     }
     with col_json:
         st.download_button(
-            "⬇️ Download JSON",
+            "Download JSON",
             data=json.dumps(payload, indent=2, ensure_ascii=False),
             file_name=f"synthetix_{ticker.replace('.','_')}.json",
             mime="application/json",
@@ -137,7 +137,7 @@ def _download_buttons(result_state: dict, ticker: str):
         from core.history import run_to_markdown
         md = run_to_markdown(payload)
         st.download_button(
-            "⬇️ Download Report (MD)",
+            "Download Report (MD)",
             data=md,
             file_name=f"synthetix_{ticker.replace('.','_')}.md",
             mime="text/markdown",
@@ -156,8 +156,7 @@ with tab_analysis:
         prev_ticker = st.session_state.get("result_ticker", "")
         st.info(
             f"Showing last analysis for **{prev_ticker}**. "
-            "Click **Run Analysis** to refresh.",
-            icon="ℹ️",
+            "Click **Run Analysis** to refresh."
         )
         thesis_text = prev.get("trade_thesis", "")
         action_match = re.search(r"\*\*ACTION\*\*:\s*(BUY|SELL|HOLD)", thesis_text, re.IGNORECASE)
@@ -177,12 +176,11 @@ with tab_analysis:
         # Landing state
         st.markdown(
             f"""<div style="text-align:center;padding:60px 20px;">
-            <div style="font-size:4em;margin-bottom:20px;">🧠</div>
             <h2 style="color:{COLORS['text_secondary']};font-weight:300;">
                 Configure a ticker in the sidebar and click
-                <span style="color:{COLORS['teal_light']};font-weight:600;">Run Analysis</span>
+                <span style="color:{COLORS['ai_accent']};font-weight:600;">Run Analysis</span>
             </h2>
-            <p style="color:{COLORS['text_muted']};max-width:600px;margin:20px auto;line-height:1.8;">
+            <p style="color:{COLORS['text_secondary']};max-width:600px;margin:20px auto;line-height:1.8;opacity:0.7;">
                 Three AI agents — Macro, Quantitative, and Consensus — collaborate to produce
                 a comprehensive investment thesis with confidence scoring.
             </p></div>""",
@@ -208,14 +206,14 @@ with tab_analysis:
 
     with col_trace:
         st.markdown(
-            f"### <span style='color:{COLORS['teal_light']}'>🔄 Agent Traces</span>",
+            f"### <span style='color:{COLORS['ai_accent']}'>Agent Traces</span>",
             unsafe_allow_html=True,
         )
         trace_box = st.container()
 
     with col_charts:
         st.markdown(
-            f"### <span style='color:{COLORS['amber']}'>📊 Analytics</span>",
+            f"### <span style='color:{COLORS['ai_accent']}'>Analytics</span>",
             unsafe_allow_html=True,
         )
         chart_box = st.container()
@@ -257,7 +255,7 @@ with tab_analysis:
                             "Data Fetcher",
                             f"Fetched <b>{n}</b> data points for {ticker}<br>"
                             f"Latest close: <b>₹{price:.2f}</b>",
-                            icon="📥",
+                            icon="",
                         )
                     if sd.get("close") and sd.get("dates"):
                         with chart_box:
@@ -273,7 +271,7 @@ with tab_analysis:
                         render_agent_trace(
                             "Macro Agent",
                             (text[:400] + "…" if len(text) > 400 else text).replace("\n", "<br>"),
-                            icon="🌍",
+                            icon="",
                         )
 
                 # ── quant ──
@@ -283,7 +281,7 @@ with tab_analysis:
                         render_agent_trace(
                             "Quant Agent",
                             (text[:400] + "…" if len(text) > 400 else text).replace("\n", "<br>"),
-                            icon="📐",
+                            icon="",
                         )
                     # charts
                     try:
@@ -323,7 +321,7 @@ with tab_analysis:
                 elif node_name == "consensus":
                     with trace_box:
                         render_agent_trace(
-                            "Consensus Agent", "Trade thesis generated ✅", icon="🎯"
+                            "Consensus Agent", "Trade thesis generated", icon=""
                         )
 
     except Exception as exc:
@@ -337,7 +335,7 @@ with tab_analysis:
         )
         st.stop()
 
-    progress_bar.progress(1.0, text="✅ Analysis complete!")
+    progress_bar.progress(1.0, text="Analysis complete!")
 
     # ── Save run ──
     try:
@@ -353,7 +351,7 @@ with tab_analysis:
     # ── Trade Thesis ─────────────────────────────────────────────
     st.markdown("---")
     st.markdown(
-        f"### <span style='color:{COLORS['teal_light']}'>🎯 Trade Thesis</span>",
+        f"### <span style='color:{COLORS['ai_accent']}'>Trade Thesis</span>",
         unsafe_allow_html=True,
     )
 
@@ -379,9 +377,9 @@ with tab_analysis:
 
     # ── Full reports ─────────────────────────────────────────────
     st.markdown("---")
-    with st.expander("📊 Full Macro Analysis"):
+    with st.expander("Full Macro Analysis"):
         st.markdown(result_state.get("macro_analysis", "N/A"))
-    with st.expander("📐 Full Quantitative Analysis"):
+    with st.expander("Full Quantitative Analysis"):
         st.code(result_state.get("quant_analysis", "N/A"), language=None)
 
 
@@ -390,7 +388,7 @@ with tab_analysis:
 # ═══════════════════════════════════════════════════════════════
 with tab_history:
     st.markdown(
-        f"### <span style='color:{COLORS['amber']}'>📜 Analysis History</span>",
+        f"### <span style='color:{COLORS['ai_accent']}'>Analysis History</span>",
         unsafe_allow_html=True,
     )
 
@@ -398,7 +396,7 @@ with tab_history:
 
     if not runs:
         st.markdown(
-            f"""<div style="text-align:center;padding:40px;color:{COLORS['text_muted']};">
+            f"""<div style="text-align:center;padding:40px;color:{COLORS['text_secondary']};opacity:0.7;">
             No past runs yet. Run an analysis to see history here.
             </div>""",
             unsafe_allow_html=True,
@@ -440,7 +438,7 @@ with tab_history:
                 # Download from history
                 md_report = run_to_markdown(run)
                 st.download_button(
-                    "⬇️ Download Report",
+                    "Download Report",
                     data=md_report,
                     file_name=f"synthetix_{ticker_r.replace('.','_')}_{ts.replace(' ','_').replace(':','')}.md",
                     mime="text/markdown",

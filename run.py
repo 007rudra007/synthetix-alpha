@@ -42,7 +42,7 @@ def main():
     from config import settings
 
     print("=" * 70)
-    print("  \U0001f9e0  SYNTHETIX ALPHA \u2014 Multi-Agent Investment Committee")
+    print("  SYNTHETIX ALPHA \u2014 Multi-Agent Investment Committee")
     print("=" * 70)
     print(f"  Ticker : {args.ticker}")
     print(f"  Period : {args.period}")
@@ -57,9 +57,9 @@ def main():
         try:
             print("  Validating ticker...")
             ticker, period = validate_inputs(args.ticker, args.period)
-            print(f"  \u2713 Ticker '{ticker}' validated.\n")
+            print(f"  OK Ticker '{ticker}' validated.\n")
         except ValidationError as exc:
-            print(f"\n  \u2717 Validation failed: {exc}")
+            print(f"\n  X Validation failed: {exc}")
             print("  Use --no-validate to skip this check.\n")
             sys.exit(1)
     else:
@@ -88,23 +88,23 @@ def main():
         for node_name, node_output in chunk.items():
             result_state.update(node_output)
             print(f"{'─' * 60}")
-            print(f"  \u2705 Node: {node_name}")
+            print(f"  Node: {node_name}")
             print(f"{'─' * 60}")
 
             if "messages" in node_output:
                 for msg in node_output["messages"]:
                     content = msg.content if hasattr(msg, "content") else str(msg)
-                    print(f"  \U0001f4e8 {content}")
+                    print(f"  {content}")
 
             if node_output.get("macro_analysis"):
                 print(f"\n{'─' * 40}")
-                print("  \U0001f4ca MACRO ANALYSIS")
+                print("  MACRO ANALYSIS")
                 print(f"{'─' * 40}")
                 print(node_output["macro_analysis"])
 
             if node_output.get("quant_analysis"):
                 print(f"\n{'─' * 40}")
-                print("  \U0001f4c8 QUANTITATIVE ANALYSIS")
+                print("  QUANTITATIVE ANALYSIS")
                 print(f"{'─' * 40}")
                 print(node_output["quant_analysis"])
 
@@ -124,20 +124,20 @@ def main():
                 bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
 
                 print(f"\n{'=' * 60}")
-                print(f"  \U0001f3af  SYNTHETIX ALPHA REPORT")
+                print(f"  SYNTHETIX ALPHA REPORT")
                 print(f"{'=' * 60}")
                 print(f"  Analysis ID : {meta.get('analysis_id','N/A')}")
                 print(f"  Ticker      : {meta.get('ticker','N/A')}")
                 print(f"  Model       : {meta.get('model_version','N/A')}")
                 print(f"{'=' * 60}")
 
-                print(f"\n\U0001f4cb EXECUTIVE SUMMARY")
+                print(f"\nEXECUTIVE SUMMARY")
                 print(f"  Action          : {action}")
                 print(f"  Confidence      : [{bar}] {confidence:.0%}")
                 print(f"  Position Sizing : {ex.get('position_sizing','N/A')}")
                 print(f"  Thesis          : {ex.get('thesis_statement','')}")
 
-                print(f"\n\U0001f4c8 QUANTITATIVE SNAPSHOT")
+                print(f"\nQUANTITATIVE SNAPSHOT")
                 print(f"  Macro Sentiment : {msent.get('outlook','N/A')} ({msent.get('score',0)}/10)")
                 print(f"  GARCH Ann. Vol  : {vol.get('garch_annualised_pct',0):.2f}%")
                 print(f"  95% VaR         : {mc.get('var_95_pct',0):.2f}%")
@@ -147,17 +147,17 @@ def main():
                 print(f"  MC Paths        : {mc.get('paths',0):,} @ {mc.get('horizon_days',0)}d")
 
                 if pillars.get("bull_case"):
-                    print(f"\n\U0001f7e2 BULL CASE")
+                    print(f"\nBULL CASE")
                     for b in pillars["bull_case"]:
                         print(f"  + {b.get('factor','')}: {b.get('description','')}")
 
                 if pillars.get("bear_case"):
-                    print(f"\n\U0001f534 BEAR CASE")
+                    print(f"\nBEAR CASE")
                     for b in pillars["bear_case"]:
                         print(f"  - {b.get('risk_type','')}: {b.get('impact','')}")
 
                 if risk.get("key_risks"):
-                    print(f"\n\u26a0 KEY RISKS")
+                    print(f"\nKEY RISKS")
                     for r in risk["key_risks"]:
                         print(f"  \u2022 {r}")
 
@@ -171,7 +171,7 @@ def main():
                 confidence = max(0.0, min(1.0, float(confidence if confidence is not None else 0.0)))
                 bar = "\u2588" * int(confidence * 20) + "\u2591" * (20 - int(confidence * 20))
                 print(f"\n{'=' * 60}")
-                print("  \U0001f3af TRADE THESIS")
+                print("  TRADE THESIS")
                 print(f"{'=' * 60}")
                 print(thesis)
                 print(f"\n  Confidence: [{bar}] {confidence:.0%}")
@@ -182,12 +182,12 @@ def main():
     try:
         from core.history import save_run
         saved_path = save_run(ticker, result_state)
-        print(f"  \U0001f4be Run saved \u2192 {saved_path.name}")
+        print(f"  Run saved \u2192 {saved_path.name}")
     except Exception as exc:
         log.warning(f"Could not save run: {exc}")
 
     print("\n" + "=" * 70)
-    print("  \u2705 Analysis complete.")
+    print("  Analysis complete.")
     print("=" * 70)
     log.info(f"CLI run complete — ticker={ticker}")
 
